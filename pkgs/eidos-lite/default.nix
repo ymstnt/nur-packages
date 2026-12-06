@@ -15,6 +15,8 @@
   pkg-config,
   dbus,
   makeWrapper,
+  makeDesktopItem,
+  copyDesktopItems,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "eidos-lite";
@@ -59,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustPlatform.bindgenHook
     pkg-config
     autoPatchelfHook
+    copyDesktopItems
   ];
 
   buildInputs = [
@@ -109,11 +112,29 @@ stdenv.mkDerivation (finalAttrs: {
     # autoPatchelfHook doesn't fail on libc.musl-*.so.1
     find $out/share/eidos-lite -type d -name 'musl_*' -prune -exec rm -rf {} +
 
+    install -Dm644 apps/eidos-lite-desktop/assets/icons/512x512.png \
+          $out/share/icons/hicolor/512x512/apps/eidos-lite.png
+
     makeWrapper ${electron}/bin/electron $out/bin/eidos-lite \
       --add-flags "$out/share/eidos-lite/app.asar"
 
     runHook postInstall
   '';
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "eidos-lite";
+      desktopName = "Eidos Lite";
+      comment = finalAttrs.meta.description;
+      exec = "eidos-lite %U";
+      icon = "eidos-lite";
+      categories = [
+        "Office"
+        "Utility"
+      ];
+      startupWMClass = "Eidos Lite";
+    })
+  ];
 
   passthru.updateScript = ./update.sh;
 
