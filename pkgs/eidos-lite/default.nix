@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "mayneyao";
     repo = "eidos";
     tag = "lite-v${finalAttrs.version}";
-    hash = "sha256-KvS7rIqXfNPAMowuoM7iUvlctHD1Pr5VcGmCqry5OEg="; # keep your current value
+    hash = "sha256-hogTjOL11/AAY60mJ0ZI+yXKNaBx7pulU/+KkjdJz6Q="; # keep your current value
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -42,9 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Keep in sync with the source; NUR's restricted eval cannot read fetched files.
     lockFile = ./Cargo.lock;
     outputHashes = {
-      # keep your current block; update.sh regenerates it
-      "graft-0.16.1" = "sha256-s2p/myqmqh5go6TGevxBTXUFCjqmo9eSfJZSWm3Le68=";
+      "fjall-3.1.6" = "sha256-m8oS0sduhyvr0JQaB9dCvlcFG1BtZrO9m+0+kUstzeA=";
       "opendal-0.55.0" = "sha256-rMwbc1zv4vgpBeJL4dgpYJW3o4rSiCKxr7BWWd5P90U=";
+      "sqlite3ext-sys-0.0.1" = "sha256-jNsS0DwMSjC5kJRJoSv8mzaqj2YUy47wlR//1NDHth8=";
     };
   };
 
